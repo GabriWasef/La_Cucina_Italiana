@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Cucina Italiana - Acquista Ricette Complete</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="logo">
+                🍝 La Cucina Italiana
+            </div>
+            <div class="user-section" id="userSection">
+                <!-- Contenuto dinamico: login o user info -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- =====================================================
+         CONTAINER PRINCIPALE
+         ===================================================== -->
+    <div class="container">
+        <!-- Sezione Login (visibile solo se non autenticato) -->
+        <div id="loginSection" class="hidden">
+            <div class="login-section">
+                <h2>🔐 Accedi</h2>
+                <p class="text-center mb-2">Accedi per acquistare ricette complete</p>
+                <input type="email" id="loginEmail" placeholder="Email" value="mario.rossi@email.it">
+                <input type="password" id="loginPassword" placeholder="Password" value="password123">
+                <button class="btn btn-primary" onclick="login()">Accedi</button>
+                <p class="text-center mt-2" style="font-size: 0.9rem; color: var(--text-secondary);">
+                    <strong>Credenziali test:</strong><br>
+                    mario.rossi@email.it / password123<br>
+                    giulia.bianchi@email.it / password456
+                </p>
+            </div>
+        </div>
+
+        <!-- Sezione Ricette -->
+        <div id="ricetteSection" class="hidden">
+            <!-- Filtri -->
+            <div class="filters">
+                <h2>🔍 Filtra Ricette</h2>
+                <div class="filter-group">
+                    <select id="genereFilter" onchange="loadRicette()">
+                        <option value="">Tutti i generi</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="loadRicette()">Cerca</button>
+                    <button class="btn btn-secondary" onclick="openCarrello()" id="btnCarrello">
+                        🛒 Carrello (<span id="carrelloCount">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Griglia Ricette -->
+            <div id="ricetteGrid" class="ricette-grid">
+                <!-- Contenuto dinamico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MODAL DETTAGLIO RICETTA
+         ===================================================== -->
+    <div id="dettaglioModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitolo"></h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Contenuto dinamico -->
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         CARRELLO SIDEBAR
+         ===================================================== -->
+    <div id="carrelloSidebar" class="carrello-sidebar">
+        <div class="carrello-header">
+            <h2>🛒 Il Tuo Carrello</h2>
+            <span class="close" onclick="closeCarrello()">&times;</span>
+        </div>
+        <div class="carrello-body" id="carrelloBody">
+            <!-- Contenuto dinamico -->
+        </div>
+        <div class="carrello-footer">
+            <div class="totale-carrello">
+                Totale: €<span id="totaleCarrello">0.00</span>
+            </div>
+            <button class="btn btn-secondary btn-full" onclick="checkout()" style="width: 100%; justify-content: center;">
+                ✅ Conferma Ordine
+            </button>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         NOTIFICA
+         ===================================================== -->
+    <div id="notification" class="notification"></div>
+
+    <!-- =====================================================
+         JAVASCRIPT
+         ===================================================== -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

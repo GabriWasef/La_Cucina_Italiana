@@ -1,0 +1,546 @@
+/* =====================================================
+   RESET E VARIABILI
+   ===================================================== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--primary-color: #d32f2f;
+	--primary-dark: #b71c1c;
+	--secondary-color: #388e3c;
+	--background: #f5f5f5;
+	--card-bg: #ffffff;
+	--text-primary: #212121;
+	--text-secondary: #757575;
+	--border-color: #e0e0e0;
+	--success: #4caf50;
+	--warning: #ff9800;
+	--danger: #f44336;
+}
+
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background-color: var(--background);
+	color: var(--text-primary);
+	line-height: 1.6;
+}
+
+/* =====================================================
+   HEADER / NAVBAR
+   ===================================================== */
+.navbar {
+	background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+	color: white;
+	padding: 1.5rem 2rem;
+	box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+}
+
+.navbar-content {
+	max-width: 1400px;
+	margin: 0 auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+}
+
+.logo {
+	font-size: 1.8rem;
+	font-weight: bold;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.user-section {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+.user-info {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	background: rgba(255,255,255,0.2);
+	padding: 0.5rem 1rem;
+	border-radius: 50px;
+}
+
+.btn {
+	padding: 0.7rem 1.5rem;
+	border: none;
+	border-radius: 50px;
+	cursor: pointer;
+	font-size: 1rem;
+	font-weight: 600;
+	transition: all 0.3s ease;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.btn-primary {
+	background: white;
+	color: var(--primary-color);
+}
+
+.btn-primary:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 15px rgba(255,255,255,0.3);
+}
+
+.btn-secondary {
+	background: var(--secondary-color);
+	color: white;
+}
+
+.btn-secondary:hover {
+	background: #2e7d32;
+}
+
+.btn-danger {
+	background: var(--danger);
+	color: white;
+}
+
+.btn-danger:hover {
+	background: #d32f2f;
+}
+
+/* =====================================================
+   CONTAINER PRINCIPALE
+   ===================================================== */
+.container {
+	max-width: 1400px;
+	margin: 2rem auto;
+	padding: 0 2rem;
+}
+
+/* =====================================================
+   FILTRI E RICERCA
+   ===================================================== */
+.filters {
+	background: var(--card-bg);
+	padding: 1.5rem;
+	border-radius: 10px;
+	box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+	margin-bottom: 2rem;
+}
+
+.filters h2 {
+	margin-bottom: 1rem;
+	color: var(--primary-color);
+}
+
+.filter-group {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+	align-items: center;
+}
+
+select, input {
+	padding: 0.7rem 1rem;
+	border: 2px solid var(--border-color);
+	border-radius: 8px;
+	font-size: 1rem;
+	transition: border-color 0.3s;
+}
+
+select:focus, input:focus {
+	outline: none;
+	border-color: var(--primary-color);
+}
+
+/* =====================================================
+   GRIGLIA RICETTE
+   ===================================================== */
+.ricette-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+	gap: 2rem;
+}
+
+.ricetta-card {
+	background: var(--card-bg);
+	border-radius: 15px;
+	overflow: hidden;
+	box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+	transition: transform 0.3s, box-shadow 0.3s;
+	cursor: pointer;
+}
+
+.ricetta-card:hover {
+	transform: translateY(-8px);
+	box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.ricetta-img {
+	width: 100%;
+	height: 220px;
+	object-fit: cover;
+}
+
+.ricetta-body {
+	padding: 1.5rem;
+}
+
+.ricetta-title {
+	font-size: 1.4rem;
+	font-weight: bold;
+	margin-bottom: 0.5rem;
+	color: var(--text-primary);
+}
+
+.ricetta-info {
+	display: flex;
+	justify-content: space-between;
+	margin: 1rem 0;
+	color: var(--text-secondary);
+	font-size: 0.9rem;
+}
+
+.ricetta-prezzo {
+	font-size: 1.8rem;
+	font-weight: bold;
+	color: var(--secondary-color);
+	margin: 1rem 0;
+}
+
+.ricetta-generi {
+	display: flex;
+	gap: 0.5rem;
+	flex-wrap: wrap;
+	margin: 1rem 0;
+}
+
+.badge {
+	background: var(--primary-color);
+	color: white;
+	padding: 0.3rem 0.8rem;
+	border-radius: 50px;
+	font-size: 0.8rem;
+	font-weight: 600;
+}
+
+/* =====================================================
+   MODAL
+   ===================================================== */
+.modal {
+	display: none;
+	position: fixed;
+	z-index: 2000;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0,0,0,0.7);
+	overflow-y: auto;
+}
+
+.modal-content {
+	background: var(--card-bg);
+	margin: 3% auto;
+	padding: 0;
+	max-width: 900px;
+	border-radius: 15px;
+	box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+	animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+	from {
+		transform: translateY(-50px);
+		opacity: 0;
+	}
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.modal-header {
+	background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+	color: white;
+	padding: 2rem;
+	border-radius: 15px 15px 0 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.close {
+	color: white;
+	font-size: 2rem;
+	font-weight: bold;
+	cursor: pointer;
+	transition: transform 0.3s;
+}
+
+.close:hover {
+	transform: rotate(90deg);
+}
+
+.modal-body {
+	padding: 2rem;
+}
+
+.modal-img {
+	width: 100%;
+	height: 350px;
+	object-fit: cover;
+	border-radius: 10px;
+	margin-bottom: 1.5rem;
+}
+
+.ingredienti-list {
+	list-style: none;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+	gap: 1rem;
+	margin: 1.5rem 0;
+}
+
+.ingredienti-list li {
+	background: var(--background);
+	padding: 0.8rem;
+	border-radius: 8px;
+	display: flex;
+	justify-content: space-between;
+}
+
+.vino-select {
+	margin: 1.5rem 0;
+	padding: 1rem;
+	background: #fffbe6;
+	border-left: 4px solid var(--warning);
+	border-radius: 8px;
+}
+
+.form-group {
+	margin: 1.5rem 0;
+}
+
+.form-group label {
+	display: block;
+	margin-bottom: 0.5rem;
+	font-weight: 600;
+}
+
+.input-number {
+	width: 100px;
+	text-align: center;
+	font-size: 1.2rem;
+}
+
+.costo-calcolato {
+	background: #e8f5e9;
+	padding: 1.5rem;
+	border-radius: 10px;
+	margin: 1.5rem 0;
+	border-left: 4px solid var(--success);
+}
+
+.costo-calcolato h3 {
+	color: var(--secondary-color);
+	margin-bottom: 1rem;
+}
+
+/* =====================================================
+   CARRELLO SIDEBAR
+   ===================================================== */
+.carrello-sidebar {
+	position: fixed;
+	right: -450px;
+	top: 0;
+	width: 450px;
+	height: 100%;
+	background: white;
+	box-shadow: -5px 0 20px rgba(0,0,0,0.2);
+	transition: right 0.3s ease;
+	z-index: 3000;
+	display: flex;
+	flex-direction: column;
+}
+
+.carrello-sidebar.open {
+	right: 0;
+}
+
+.carrello-header {
+	background: var(--primary-color);
+	color: white;
+	padding: 1.5rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.carrello-body {
+	flex: 1;
+	overflow-y: auto;
+	padding: 1.5rem;
+}
+
+.carrello-item {
+	background: var(--background);
+	padding: 1rem;
+	border-radius: 10px;
+	margin-bottom: 1rem;
+	display: flex;
+	gap: 1rem;
+}
+
+.carrello-item-img {
+	width: 80px;
+	height: 80px;
+	object-fit: cover;
+	border-radius: 8px;
+}
+
+.carrello-item-info {
+	flex: 1;
+}
+
+.carrello-footer {
+	background: var(--background);
+	padding: 1.5rem;
+	border-top: 2px solid var(--border-color);
+}
+
+.totale-carrello {
+	font-size: 1.8rem;
+	font-weight: bold;
+	color: var(--secondary-color);
+	margin-bottom: 1rem;
+}
+
+/* =====================================================
+   LOGIN FORM
+   ===================================================== */
+.login-section {
+	max-width: 400px;
+	margin: 0 auto;
+	background: var(--card-bg);
+	padding: 2rem;
+	border-radius: 15px;
+	box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.login-section h2 {
+	text-align: center;
+	color: var(--primary-color);
+	margin-bottom: 1.5rem;
+}
+
+.login-section input {
+	width: 100%;
+	margin-bottom: 1rem;
+}
+
+.login-section .btn {
+	width: 100%;
+	justify-content: center;
+}
+
+/* =====================================================
+   NOTIFICHE
+   ===================================================== */
+.notification {
+	position: fixed;
+	bottom: 2rem;
+	right: 2rem;
+	background: var(--success);
+	color: white;
+	padding: 1rem 1.5rem;
+	border-radius: 10px;
+	box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+	z-index: 4000;
+	display: none;
+	animation: slideIn 0.3s ease;
+}
+
+.notification.show {
+	display: block;
+}
+
+.notification.error {
+	background: var(--danger);
+}
+
+@keyframes slideIn {
+	from {
+		transform: translateX(400px);
+		opacity: 0;
+	}
+	to {
+		transform: translateX(0);
+		opacity: 1;
+	}
+}
+
+/* =====================================================
+   RESPONSIVE
+   ===================================================== */
+@media (max-width: 768px) {
+	.navbar-content {
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.ricette-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.carrello-sidebar {
+		width: 100%;
+		right: -100%;
+	}
+
+	.carrello-sidebar.open {
+		right: 0;
+	}
+
+	.modal-content {
+		width: 95%;
+		margin: 10% auto;
+	}
+}
+
+/* =====================================================
+   UTILITY CLASSES
+   ===================================================== */
+.hidden {
+	display: none !important;
+}
+
+.text-center {
+	text-align: center;
+}
+
+.mt-2 {
+	margin-top: 1rem;
+}
+
+.mb-2 {
+	margin-bottom: 1rem;
+}
+
+.empty-state {
+	text-align: center;
+	padding: 3rem;
+	color: var(--text-secondary);
+}
+
+.empty-state-icon {
+	font-size: 4rem;
+	margin-bottom: 1rem;
+}
